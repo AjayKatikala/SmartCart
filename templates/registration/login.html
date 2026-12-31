@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Login · SmartCart{% endblock %}
+{% block content %}
+<div class="container auth-wrap">
+  <div class="auth-card reveal">
+    <img class="auth-art" src="{% static 'img/products/generic.svg' %}" alt="" width="800" height="600">
+    <h1>Welcome back</h1>
+    <p class="auth-sub">Login to view your cart, check out and track orders.</p>
+    <form method="post" class="auth-form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}
+        {% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+      </div>
+      {% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="btn btn-primary btn-large btn-block" type="submit">Login</button>
+    </form>
+    <p class="auth-switch">New to SmartCart? <a href="{% url 'register' %}">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

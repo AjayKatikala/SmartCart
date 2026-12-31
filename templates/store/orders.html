@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static humanize %}
+{% block title %}Your orders · SmartCart{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <div class="section-head">
+    <div>
+      <h1>Your orders</h1>
+      <p class="section-sub">
+        {% if orders %}{{ orders|length }} order{{ orders|length|pluralize }} placed with mock payment
+        {% else %}Orders you place will appear here{% endif %}
+      </p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'product_list' %}">Continue shopping</a>
+  </div>
+
+  {% if orders %}
+  <div class="orders-list">
+    {% for o in orders %}
+    <article class="order-card reveal">
+      <header class="order-head">
+        <div>
+          <h2>Order #{{ o.pk }}</h2>
+          <p class="order-meta">Placed {{ o.created_at|date:"d M Y, g:i a" }} · {{ o.item_count }} item{{ o.item_count|pluralize }}</p>
+        </div>
+        <div class="order-head-side">
+          <span class="pill pill-status-{{ o.status }}">{{ o.get_status_display }}</span>
+          <p class="order-total">₹{{ o.total|floatformat:0|intcomma }}</p>
+        </div>
+      </header>
+      <ol class="order-progress" aria-label="Order status: {{ o.get_status_display }}">
+        <li class="{% if o.status != 'placed' %}done{% else %}current{% endif %}"><span></span>Placed</li>
+        <li class="{% if o.status == 'shipped' or o.status == 'delivered' %}done{% elif o.status == 'paid' %}current{% endif %}"><span></span>Paid (mock)</li>
+        <li class="{% if o.status == 'delivered' %}done{% elif o.status == 'shipped' %}current{% endif %}"><span></span>Shipped</li>
+        <li class="{% if o.status == 'delivered' %}current{% endif %}"><span></span>Delivered</li>
+      </ol>
+      <ul class="order-items">
+        {% for i in o.items.all %}
+        <li>
+          <a class="order-thumb" href="{% url 'product_detail' i.product.slug %}">
+            <img src="{% static i.product.image_path %}" alt="{{ i.product.name }} illustration" width="800" height="600"
+                 onerror="this.onerror=null;this.src='{% static 'img/products/generic.svg' %}'">
+          </a>
+          <span class="order-item-name">
+            <a href="{% url 'product_detail' i.product.slug %}">{{ i.product.name }}</a>
+            <small>Qty {{ i.quantity }} · ₹{{ i.unit_price|floatformat:0|intcomma }} each</small>
+          </span>
+          <span class="order-item-price">₹{{ i.subtotal|floatformat:0|intcomma }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state empty-state-large">
+    <img src="{% static 'img/products/generic.svg' %}" alt="" width="260" height="195">
+    <h2>No orders yet</h2>
+    <p>When you check out (mock payment), your order will show up here with its status and items.</p>
+    <a class="btn btn-primary btn-large" href="{% url 'product_list' %}">Browse products</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

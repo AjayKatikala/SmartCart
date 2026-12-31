@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Desk Lamp illustration">
+<title>Desk Lamp illustration</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fef9c3"/><stop offset="1" stop-color="#fde68a"/>
+</linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="glow" cx=".5" cy=".45" r=".55">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="656" cy="96" r="180" fill="#ffffff" opacity=".14"/>
+<circle cx="80" cy="528" r="144" fill="#ffffff" opacity=".12"/>
+<circle cx="400" cy="282" r="216" fill="url(#glow)"/>
+<ellipse cx="400" cy="505" rx="170" ry="26" fill="#0f172a" opacity=".18"/>
+<circle cx="512" cy="268" r="128" fill="#fde68a" opacity=".55"/>
+<path d="M512 268 L640 470 L384 470z" fill="#fde68a" opacity=".38"/>
+<ellipse cx="262" cy="500" rx="118" ry="26" fill="#0f172a"/>
+<ellipse cx="262" cy="490" rx="118" ry="26" fill="#334155"/>
+<path d="M262 488 L330 300" stroke="#1e293b" stroke-width="30" stroke-linecap="round"/>
+<path d="M330 300 L470 196" stroke="#1e293b" stroke-width="30" stroke-linecap="round"/>
+<circle cx="330" cy="300" r="30" fill="#f59e0b"/><circle cx="330" cy="300" r="13" fill="#78350f"/>
+<circle cx="262" cy="488" r="24" fill="#f59e0b"/>
+<g transform="rotate(38 512 220)">
+<path d="M442 150 h140 l34 118 H408z" fill="#0f766e"/>
+<path d="M442 150 h140 l34 118 H408z" fill="url(#main)"/>
+<rect x="400" y="262" width="224" height="24" rx="12" fill="#115e59"/>
+<circle cx="512" cy="300" r="27" fill="#fef08a"/>
+</g>
+<path d="M596 150 l9 20 20 9 -20 9 -9 20 -9-20 -20-9 20-9z" fill="#f59e0b"/>
+<path d="M648 250 l7 16 16 7 -16 7 -7 16 -7-16 -16-7 16-7z" fill="#fbbf24"/>
+
+</svg>

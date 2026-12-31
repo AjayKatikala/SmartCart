@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Wireless Headphones illustration">
+<title>Wireless Headphones illustration</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#bfdbfe"/>
+</linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="glow" cx=".5" cy=".45" r=".55">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="656" cy="96" r="180" fill="#ffffff" opacity=".14"/>
+<circle cx="80" cy="528" r="144" fill="#ffffff" opacity=".12"/>
+<circle cx="400" cy="282" r="216" fill="url(#glow)"/>
+<ellipse cx="400" cy="505" rx="190" ry="26" fill="#0f172a" opacity=".18"/>
+<path d="M225 420 V330 a175 175 0 0 1 350 0 v90" fill="none" stroke="#1e293b" stroke-width="42" stroke-linecap="round"/>
+<path d="M225 420 V330 a175 175 0 0 1 350 0 v90" fill="none" stroke="#3b82f6" stroke-width="42" stroke-linecap="round" stroke-dasharray="0 9999" opacity="0"/>
+<path d="M248 300 a160 160 0 0 1 120-128" fill="none" stroke="#60a5fa" stroke-width="14" stroke-linecap="round" opacity=".8"/>
+<rect x="168" y="372" width="112" height="158" rx="52" fill="#1e293b"/>
+<rect x="520" y="372" width="112" height="158" rx="52" fill="#1e293b"/>
+<rect x="188" y="392" width="72" height="118" rx="36" fill="#2563eb"/>
+<rect x="540" y="392" width="72" height="118" rx="36" fill="#2563eb"/>
+<rect x="206" y="410" width="36" height="82" rx="18" fill="#93c5fd"/>
+<rect x="558" y="410" width="36" height="82" rx="18" fill="#93c5fd"/>
+<rect x="168" y="372" width="112" height="158" rx="52" fill="url(#main)"/>
+<rect x="520" y="372" width="112" height="158" rx="52" fill="url(#main)"/>
+<circle cx="224" cy="451" r="13" fill="#facc15"/><circle cx="576" cy="451" r="13" fill="#facc15"/>
+<path d="M576 530 q6 44 -58 52" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+<circle cx="508" cy="583" r="14" fill="#1e293b"/><circle cx="508" cy="583" r="6" fill="#facc15"/>
+<path d="M120 250 q-26 40 0 80 M680 250 q26 40 0 80" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+<path d="M92 222 q-40 68 0 136 M708 222 q40 68 0 136" fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round" opacity=".3"/>
+
+</svg>

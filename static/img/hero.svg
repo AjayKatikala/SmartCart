@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="SmartCart shopping illustration">
+<title>SmartCart shopping illustration</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#7c3aed"/>
+</linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="glow" cx=".5" cy=".45" r=".55">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="900" height="700" fill="url(#bg)"/>
+<circle cx="738" cy="112" r="210" fill="#ffffff" opacity=".14"/>
+<circle cx="90" cy="616" r="168" fill="#ffffff" opacity=".12"/>
+<circle cx="450" cy="329" r="252" fill="url(#glow)"/>
+
+<rect x="70" y="70" width="760" height="560" rx="48" fill="#ffffff" opacity=".14"/>
+<rect x="105" y="105" width="690" height="490" rx="38" fill="#ffffff" opacity=".16"/>
+<ellipse cx="450" cy="560" rx="250" ry="30" fill="#0f172a" opacity=".25"/>
+<path d="M372 268 q78-92 156 0" fill="none" stroke="#facc15" stroke-width="26" stroke-linecap="round"/>
+<path d="M292 264 h316 l30 262 q4 38-36 38 H298 q-40 0-36-38z" fill="#f8fafc"/>
+<path d="M292 264 h316 l10 86 H282z" fill="#2563eb"/>
+<circle cx="372" cy="300" r="16" fill="#facc15"/><circle cx="528" cy="300" r="16" fill="#facc15"/>
+<path d="M450 372 l26 54 59 8 -43 41 11 59 -53-28 -53 28 11-59 -43-41 59-8z" fill="#f59e0b"/>
+<g transform="translate(118 150) scale(.52)">
+<path d="M225 420 V330 a175 175 0 0 1 350 0 v90" fill="none" stroke="#0f172a" stroke-width="46" stroke-linecap="round"/>
+<rect x="162" y="368" width="120" height="166" rx="56" fill="#0f172a"/>
+<rect x="518" y="368" width="120" height="166" rx="56" fill="#0f172a"/>
+<rect x="186" y="392" width="72" height="118" rx="36" fill="#38bdf8"/>
+<rect x="542" y="392" width="72" height="118" rx="36" fill="#38bdf8"/>
+</g>
+<g transform="translate(618 330)">
+<rect x="-58" y="-96" width="116" height="192" rx="34" fill="#0f172a"/>
+<rect x="-44" y="-82" width="88" height="164" rx="26" fill="#7c3aed"/>
+<text x="0" y="-24" text-anchor="middle" font-family="Verdana, sans-serif" font-size="30" font-weight="bold" fill="#ffffff">10:09</text>
+<path d="M0 48 c-18-15-30-23-30-36 a15 15 0 0 1 30-6 a15 15 0 0 1 30 6 c0 13-12 21-30 36z" fill="#fb7185"/>
+<path d="M-34-96 h68 l8-58 h-84z M-34 96 h68 l-8 58 h-52z" fill="#334155"/>
+</g>
+<g font-family="Verdana, sans-serif" font-weight="bold">
+<rect x="120" y="470" width="196" height="62" rx="31" fill="#22c55e"/>
+<text x="218" y="510" text-anchor="middle" font-size="27" fill="#ffffff">Free delivery</text>
+<rect x="596" y="128" width="178" height="62" rx="31" fill="#facc15"/>
+<text x="685" y="168" text-anchor="middle" font-size="27" fill="#713f12">Save 31%</text>
+</g>
+<path d="M168 120 l10 22 22 10 -22 10 -10 22 -10-22 -22-10 22-10z" fill="#fde68a"/>
+<path d="M756 470 l9 20 20 9 -20 9 -9 20 -9-20 -20-9 20-9z" fill="#fde68a"/>
+<circle cx="240" cy="596" r="12" fill="#93c5fd"/><circle cx="690" cy="600" r="10" fill="#facc15"/>
+
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Smart Watch illustration">
+<title>Smart Watch illustration</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e0e7ff"/><stop offset="1" stop-color="#c7d2fe"/>
+</linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="glow" cx=".5" cy=".45" r=".55">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="656" cy="96" r="180" fill="#ffffff" opacity=".14"/>
+<circle cx="80" cy="528" r="144" fill="#ffffff" opacity=".12"/>
+<circle cx="400" cy="282" r="216" fill="url(#glow)"/>
+<ellipse cx="400" cy="505" rx="150" ry="26" fill="#0f172a" opacity=".18"/>
+<path d="M352 60 h96 l14 150 h-124z" fill="#334155"/>
+<path d="M338 390 h124 l-14 150 h-96z" fill="#334155"/>
+<path d="M352 60 h96 l4 44 h-104z" fill="#475569"/>
+<g fill="#94a3b8"><circle cx="400" cy="452" r="8"/><circle cx="400" cy="486" r="8"/><circle cx="400" cy="520" r="8"/></g>
+<rect x="292" y="188" width="216" height="244" rx="58" fill="#0f172a"/>
+<rect x="308" y="204" width="184" height="212" rx="46" fill="#1d4ed8"/>
+<rect x="308" y="204" width="184" height="212" rx="46" fill="url(#main)"/>
+<rect x="508" y="258" width="20" height="52" rx="10" fill="#475569"/>
+<text x="400" y="282" text-anchor="middle" font-family="Verdana, sans-serif" font-size="47" font-weight="bold" fill="#ffffff">10:09</text>
+<text x="400" y="312" text-anchor="middle" font-family="Verdana, sans-serif" font-size="19" fill="#bfdbfe">Thu 31 Dec</text>
+<path d="M400 376 c-26-22-44-34-44-52 a22 22 0 0 1 44-8 a22 22 0 0 1 44 8 c0 18-18 30-44 52z" fill="#fb7185"/>
+<path d="M336 392 h30 l10-18 14 30 10-12 h64" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="168" cy="210" r="34" fill="#ffffff" opacity=".85"/>
+<path d="M152 210 h12 l6-14 10 26 6-12 h14" fill="none" stroke="#e11d48" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="636" cy="392" r="34" fill="#ffffff" opacity=".85"/>
+<path d="M620 406 v-22 M636 406 v-34 M652 406 v-14" stroke="#2563eb" stroke-width="9" stroke-linecap="round"/>
+
+</svg>

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static humanize %}
+{% block title %}Checkout · SmartCart{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <ol class="steps" aria-label="Checkout progress">
+    <li class="step step-done"><span class="step-dot">✓</span> Cart</li>
+    <li class="step step-current" aria-current="step"><span class="step-dot">2</span> Checkout</li>
+    <li class="step"><span class="step-dot">3</span> Done</li>
+  </ol>
+
+  <div class="section-head">
+    <div>
+      <h1>Checkout</h1>
+      <p class="section-sub">Review your order and place it with mock payment.</p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'cart' %}">Back to cart</a>
+  </div>
+
+  <div class="cart-layout">
+    <div class="checkout-main">
+      <section class="panel" aria-labelledby="delivery-heading">
+        <h2 id="delivery-heading">Delivery</h2>
+        <p class="panel-note">Demo store — no address is collected and nothing is shipped.
+          In production this step would capture and validate a delivery address.</p>
+        <ul class="delivery-options">
+          <li class="delivery-option delivery-selected">
+            <span><strong>Standard delivery</strong><small>2–4 business days (demo)</small></span>
+            <span class="free-tag">FREE</span>
+          </li>
+          <li class="delivery-option">
+            <span><strong>Express delivery</strong><small>Next business day (demo)</small></span>
+            <span>₹149</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel payment-panel" aria-labelledby="payment-heading">
+        <div class="payment-head">
+          <h2 id="payment-heading">Payment</h2>
+          <span class="demo-badge">Demo — mock payment</span>
+        </div>
+        <p class="panel-note"><strong>Do not enter real card details.</strong> This panel is illustrative only;
+          placing the order runs SmartCart's mock payment flow and creates a real order record in the database.</p>
+        <div class="mock-card" aria-hidden="true">
+          <div class="mock-card-top"><span>SmartCart Pay</span><span class="mock-chip"></span></div>
+          <p class="mock-number">4242&nbsp;&nbsp;4242&nbsp;&nbsp;4242&nbsp;&nbsp;4242</p>
+          <div class="mock-card-bottom"><span>DEMO USER</span><span>12/34</span></div>
+        </div>
+        <div class="mock-fields">
+          <div class="field">
+            <label for="mock-card-number">Card number (demo)</label>
+            <input id="mock-card-number" type="text" value="4242 4242 4242 4242" readonly tabindex="-1">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="mock-expiry">Expiry (demo)</label>
+              <input id="mock-expiry" type="text" value="12/34" readonly tabindex="-1">
+            </div>
+            <div class="field">
+              <label for="mock-cvv">CVV (demo)</label>
+              <input id="mock-cvv" type="text" value="•••" readonly tabindex="-1">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="summary-card" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <ul class="checkout-items">
+        {% for i in items %}
+        <li>
+          <span class="checkout-thumb">
+            <img src="{% static i.product.image_path %}" alt="" width="800" height="600"
+                 onerror="this.onerror=null;this.src='{% static 'img/products/generic.svg' %}'">
+            <span class="checkout-qty">{{ i.quantity }}</span>
+          </span>
+          <span class="checkout-item-name">{{ i.product.name }}<small>{{ i.product.category }}</small></span>
+          <span class="checkout-item-price">₹{{ i.subtotal|floatformat:0|intcomma }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <dl class="summary-rows">
+        <div><dt>Subtotal ({{ cart_count }} item{{ cart_count|pluralize }})</dt><dd>₹{{ total|floatformat:0|intcomma }}</dd></div>
+        <div><dt>Delivery</dt><dd><span class="free-tag">FREE</span> <span class="mrp">₹79</span></dd></div>
+        <div class="summary-savings"><dt>You save vs. list price</dt><dd>− ₹{{ savings|floatformat:0|intcomma }}</dd></div>
+        <div class="summary-total"><dt>Total to pay (mock)</dt><dd>₹{{ total|floatformat:0|intcomma }}</dd></div>
+      </dl>
+      <form method="post" class="checkout-form">
+        {% csrf_token %}
+        <button class="btn btn-accent btn-large btn-block js-place-order" type="submit">
+          Pay (mock) &amp; place order · ₹{{ total|floatformat:0|intcomma }}
+        </button>
+      </form>
+      <p class="summary-note">By placing this demo order you agree to nothing at all — it exists to show the Django checkout flow, stock handling and order history working end to end.</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

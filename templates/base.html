@@ -1,0 +1,147 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SmartCart — Tech &amp; everyday essentials{% endblock %}</title>
+<meta name="description" content="SmartCart: a Django e-commerce demo store by Katikala Ajay. Browse tech and everyday essentials, add to cart and check out with mock payment.">
+<link rel="icon" href="{% static 'img/products/generic.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <p>Festive demo sale — up to <strong>31% off</strong> list price · Free delivery on orders over ₹999 · Mock checkout, no real payment</p>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{% url 'product_list' %}" aria-label="SmartCart home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none"><path d="M6 8h6l4.2 24.2A4 4 0 0 0 20.2 36h17.6a4 4 0 0 0 3.9-3L44 16H14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="43" r="3.4" fill="currentColor"/><circle cx="38" cy="43" r="3.4" fill="currentColor"/><path d="M30 13l1.8 3.8L36 17.4l-3 3 .7 4.1L30 22.6l-3.7 1.9.7-4.1-3-3 4.2-.6z" fill="#facc15"/></svg>
+      </span>
+      <span class="brand-text">Smart<span>Cart</span></span>
+    </a>
+
+    <form class="header-search" method="get" action="{% url 'product_list' %}" role="search">
+      <label class="visually-hidden" for="header-search-input">Search products</label>
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input id="header-search-input" class="js-live-search" type="search" name="q" value="{{ q|default:'' }}"
+             placeholder="Search headphones, books, watches…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a class="nav-link" href="{% url 'product_list' %}">Shop</a>
+      {% if user.is_authenticated %}
+        <a class="nav-link nav-cart" href="{% url 'cart' %}" aria-label="Cart, {{ cart_count }} item{{ cart_count|pluralize }}">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2.4l2.1 12.2A2 2 0 0 0 9.5 18h8.3a2 2 0 0 0 2-1.6L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.6" fill="currentColor"/><circle cx="18" cy="21" r="1.6" fill="currentColor"/></svg>
+          <span class="nav-label">Cart</span>
+          {% if cart_count %}<span class="cart-badge" aria-hidden="true">{{ cart_count }}</span>{% endif %}
+        </a>
+        <a class="nav-link" href="{% url 'orders' %}">Orders</a>
+        <span class="user-chip" title="Signed in as {{ user.username }}">
+          <span class="user-avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+          <span class="user-name">{{ user.username }}</span>
+        </span>
+        <form method="post" action="{% url 'logout' %}" class="inline-form">
+          {% csrf_token %}
+          <button class="btn btn-ghost btn-small" type="submit">Logout</button>
+        </form>
+      {% else %}
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+        <a class="btn btn-primary btn-small" href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  {% if messages %}
+  <div class="toast-stack" aria-live="polite">
+    {% for m in messages %}
+    <div class="toast toast-{{ m.tags|default:'info' }}" role="status">
+      <span class="toast-icon" aria-hidden="true">
+        {% if 'error' in m.tags %}
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {% endif %}
+      </span>
+      <p>{{ m }}</p>
+      <button class="toast-close" type="button" aria-label="Dismiss message">&times;</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <a class="brand brand-footer" href="{% url 'product_list' %}">
+        <span class="brand-text">Smart<span>Cart</span></span>
+      </a>
+      <p>A full-stack Django e-commerce demo by <strong>Katikala Ajay</strong> — Python, Django, SQL, HTML, CSS and JavaScript. Checkout is mocked; no real orders are shipped.</p>
+      <p class="footer-api">Developers: try the JSON API at <a href="{% url 'api_products' %}">/api/products/</a></p>
+    </div>
+    <nav class="footer-col" aria-label="Shop">
+      <h3>Shop</h3>
+      <ul>
+        <li><a href="{% url 'product_list' %}">All products</a></li>
+        <li><a href="{% url 'product_list' %}?q=Audio">Audio</a></li>
+        <li><a href="{% url 'product_list' %}?q=Computers">Computers</a></li>
+        <li><a href="{% url 'product_list' %}?q=Books">Books</a></li>
+        <li><a href="{% url 'product_list' %}?q=Wearables">Wearables</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Your account">
+      <h3>Your account</h3>
+      <ul>
+        {% if user.is_authenticated %}
+        <li><a href="{% url 'cart' %}">Your cart</a></li>
+        <li><a href="{% url 'orders' %}">Your orders</a></li>
+        {% else %}
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'register' %}">Create account</a></li>
+        {% endif %}
+        <li><a href="/admin/">Django admin</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h3>Stay in the loop</h3>
+      <p>Demo newsletter — nothing is actually sent or stored.</p>
+      <form class="newsletter-form js-newsletter">
+        <label class="visually-hidden" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="you@example.com" required>
+        <button class="btn btn-primary btn-small" type="submit">Join</button>
+      </form>
+      <ul class="footer-perks">
+        <li>Free delivery over ₹999</li>
+        <li>7-day easy returns (demo)</li>
+        <li>Secure mock checkout</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© {% now "Y" %} SmartCart · Built by Katikala Ajay with Django</p>
+      <p>Demo store — prices, ratings and reviews are illustrative.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

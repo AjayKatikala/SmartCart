@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Wireless Mouse illustration">
+<title>Wireless Mouse illustration</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f3e8ff"/><stop offset="1" stop-color="#e9d5ff"/>
+</linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="glow" cx=".5" cy=".45" r=".55">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="656" cy="96" r="180" fill="#ffffff" opacity=".14"/>
+<circle cx="80" cy="528" r="144" fill="#ffffff" opacity=".12"/>
+<circle cx="400" cy="282" r="216" fill="url(#glow)"/>
+<ellipse cx="400" cy="505" rx="150" ry="26" fill="#0f172a" opacity=".18"/>
+<path d="M400 118 q128 0 128 176 q0 188-128 188 q-128 0-128-188 q0-176 128-176z" fill="#7c3aed"/>
+<path d="M400 118 q128 0 128 176 q0 188-128 188 q-128 0-128-188 q0-176 128-176z" fill="url(#main)"/>
+<path d="M400 118 v150 M272 268 h256" stroke="#5b21b6" stroke-width="9" opacity=".65"/>
+<rect x="384" y="168" width="32" height="76" rx="16" fill="#facc15"/>
+<rect x="393" y="180" width="14" height="30" rx="7" fill="#a16207"/>
+<circle cx="400" cy="392" r="34" fill="#ffffff" opacity=".22"/>
+<path d="M382 392 l14 14 26-30" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M196 190 q-34 90 0 180 M604 190 q34 90 0 180" fill="none" stroke="#7c3aed" stroke-width="12" stroke-linecap="round" opacity=".4"/>
+<path d="M400 118 q4-56 66-66" fill="none" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+
+</svg>

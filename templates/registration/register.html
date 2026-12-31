@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Create account · SmartCart{% endblock %}
+{% block content %}
+<div class="container auth-wrap">
+  <div class="auth-card reveal">
+    <img class="auth-art" src="{% static 'img/hero.svg' %}" alt="" width="900" height="700">
+    <h1>Create your account</h1>
+    <p class="auth-sub">Join SmartCart to add products to your cart and place demo orders.</p>
+    <form method="post" class="auth-form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="field-help">{{ field.help_text|safe }}</p>{% endif %}
+        {% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+      </div>
+      {% endfor %}
+      <button class="btn btn-primary btn-large btn-block" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    <p class="auth-note">Demo store: use a throwaway password you don't use elsewhere.</p>
+  </div>
+</div>
+{% endblock %}

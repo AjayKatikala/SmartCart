@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if q %}“{{ q }}” · {% endif %}SmartCart — Tech &amp; everyday essentials{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">New season · Demo store by Katikala Ajay</p>
+      <h1>Tech &amp; everyday essentials, <span class="hero-highlight">smartly priced.</span></h1>
+      <p class="hero-sub">Headphones, wearables, books and desk gear — browse the catalogue,
+        add to your cart and check out in seconds. Payment is mocked, the Django is real.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent btn-large" href="#products">Shop bestsellers</a>
+        {% if user.is_authenticated %}
+        <a class="btn btn-hero-ghost btn-large" href="{% url 'orders' %}">Track your orders</a>
+        {% else %}
+        <a class="btn btn-hero-ghost btn-large" href="{% url 'register' %}">Create free account</a>
+        {% endif %}
+      </div>
+      <dl class="hero-stats">
+        <div><dt>{{ total_products }}+</dt><dd>curated products</dd></div>
+        <div><dt>4.6<span aria-hidden="true">★</span></dt><dd>average demo rating</dd></div>
+        <div><dt>₹999+</dt><dd>free delivery</dd></div>
+        <div><dt>7-day</dt><dd>easy returns</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <img src="{% static 'img/hero.svg' %}" alt="Illustration of a SmartCart shopping bag with headphones and a smart watch" width="900" height="700">
+    </div>
+  </div>
+</section>
+
+<section class="trust-bar" aria-label="Why shop with SmartCart">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7" cy="19" r="1.8" fill="currentColor"/><circle cx="17.5" cy="19" r="1.8" fill="currentColor"/></svg>
+      <div><strong>Fast dispatch</strong><span>Free delivery over ₹999</span></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>Secure mock checkout</strong><span>CSRF-protected, no real payment</span></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 4v4h-4M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>Easy returns</strong><span>7-day returns, no questions (demo)</span></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <div><strong>Quality checked</strong><span>Every demo product inspected</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="container shop-section" id="products">
+  <div class="section-head">
+    <div>
+      <h2>{% if q %}Results for “{{ q }}”{% else %}Shop all products{% endif %}</h2>
+      <p class="section-sub" id="results-count" aria-live="polite">
+        {{ products|length }} product{{ products|length|pluralize }}{% if q %} matching your search{% endif %}
+      </p>
+    </div>
+    <form class="toolbar-search" method="get" action="{% url 'product_list' %}" role="search">
+      <label class="visually-hidden" for="toolbar-search-input">Filter products as you type</label>
+      <input id="toolbar-search-input" class="js-live-search" type="search" name="q" value="{{ q }}"
+             placeholder="Filter as you type…" autocomplete="off">
+      <button class="btn btn-outline" type="submit">Search</button>
+    </form>
+  </div>
+
+  <nav class="category-chips" aria-label="Browse by category">
+    <a class="chip{% if not q %} chip-active{% endif %}" href="{% url 'product_list' %}">All</a>
+    {% for c in categories %}
+    <a class="chip{% if q == c.category %} chip-active{% endif %}"
+       href="{% url 'product_list' %}?q={{ c.category|urlencode }}">{{ c.category }} <span class="chip-count">{{ c.count }}</span></a>
+    {% endfor %}
+  </nav>
+
+  <div class="product-grid" id="product-grid">
+    {% for p in products %}
+      {% include "store/_product_card.html" with p=p %}
+    {% empty %}
+    <div class="empty-state">
+      <img src="{% static 'img/products/generic.svg' %}" alt="" width="220" height="165">
+      {% if q %}
+      <h3>No matches for “{{ q }}”</h3>
+      <p>Try a different search, or browse the full catalogue.</p>
+      <a class="btn btn-primary" href="{% url 'product_list' %}">View all products</a>
+      {% else %}
+      <h3>No products yet</h3>
+      <p>Seed the demo catalogue with <code>python manage.py seed_demo</code>.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="empty-state" id="no-live-results" hidden>
+    <h3>Nothing matches that filter</h3>
+    <p>Clear the filter to see the full catalogue again.</p>
+    <button class="btn btn-primary" type="button" id="clear-live-search">Clear filter</button>
+  </div>
+</section>
+
+<section class="container promo-band reveal">
+  <div class="promo-copy">
+    <h2>Built with Django, priced like a real store</h2>
+    <p>SmartCart is a portfolio project: per-user carts in SQL, atomic checkout with stock
+       checks, order history and a JSON API — wrapped in a storefront that feels like the real thing.</p>
+    <a class="btn btn-accent" href="{% url 'api_products' %}">Explore the JSON API</a>
+  </div>
+  <ul class="promo-points">
+    <li><strong>Atomic checkout</strong><span>Order, stock and cart update together — or not at all.</span></li>
+    <li><strong>Price snapshots</strong><span>Order items keep the price you paid, even if prices change later.</span></li>
+    <li><strong>No external assets</strong><span>Every product illustration is a local SVG. No CDNs, no hotlinks.</span></li>
+  </ul>
+</section>
+{% endblock %}

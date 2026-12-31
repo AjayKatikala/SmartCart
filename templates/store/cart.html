@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static humanize %}
+{% block title %}Your cart · SmartCart{% endblock %}
+{% block content %}
+<div class="container page-section">
+  <ol class="steps" aria-label="Checkout progress">
+    <li class="step step-current" aria-current="step"><span class="step-dot">1</span> Cart</li>
+    <li class="step"><span class="step-dot">2</span> Checkout</li>
+    <li class="step"><span class="step-dot">3</span> Done</li>
+  </ol>
+
+  <div class="section-head">
+    <div>
+      <h1>Your cart</h1>
+      <p class="section-sub">
+        {% if items %}{{ cart_count }} item{{ cart_count|pluralize }} · review and head to checkout when ready
+        {% else %}Nothing here yet{% endif %}
+      </p>
+    </div>
+    <a class="btn btn-outline" href="{% url 'product_list' %}">Continue shopping</a>
+  </div>
+
+  {% if items %}
+  <div class="cart-layout">
+    <div class="cart-items">
+      {% for i in items %}
+      <article class="cart-item reveal">
+        <a class="cart-thumb" href="{% url 'product_detail' i.product.slug %}">
+          <img src="{% static i.product.image_path %}" alt="{{ i.product.name }} illustration" width="800" height="600"
+               onerror="this.onerror=null;this.src='{% static 'img/products/generic.svg' %}'">
+        </a>
+        <div class="cart-item-info">
+          <p class="product-category">{{ i.product.category }}</p>
+          <h2><a href="{% url 'product_detail' i.product.slug %}">{{ i.product.name }}</a></h2>
+          <p class="cart-unit-price">
+            ₹{{ i.product.price|floatformat:0|intcomma }}
+            <span class="mrp">₹{{ i.product.mrp|intcomma }}</span>
+            <span class="save">{{ i.product.discount_percent }}% off</span>
+          </p>
+          <p class="stock-line">
+            {% if i.product.low_stock %}<span class="pill pill-low">Only {{ i.product.stock }} in stock</span>
+            {% else %}<span class="pill pill-in">In stock</span>{% endif %}
+          </p>
+        </div>
+        <div class="cart-item-side">
+          <p class="qty-pill" aria-label="Quantity {{ i.quantity }}">Qty {{ i.quantity }}</p>
+          <p class="cart-line-total">₹{{ i.subtotal|floatformat:0|intcomma }}</p>
+          <form method="post" action="{% url 'remove_from_cart' i.id %}">
+            {% csrf_token %}
+            <button class="btn btn-ghost-danger btn-small" type="submit">Remove</button>
+          </form>
+        </div>
+      </article>
+      {% endfor %}
+      <p class="cart-tip">Want more of something? Add it again from the product page — quantities update automatically, up to available stock.</p>
+    </div>
+
+    <aside class="summary-card" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <div class="shipping-progress">
+        {% if free_shipping_remaining > 0 %}
+        <p>Add <strong>₹{{ free_shipping_remaining|floatformat:0|intcomma }}</strong> more for <strong>free delivery</strong></p>
+        {% else %}
+        <p><strong>You've unlocked free delivery</strong> on this order.</p>
+        {% endif %}
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="{{ free_shipping_progress }}" aria-label="Progress to free delivery">
+          <span class="progress-fill" style="width:{{ free_shipping_progress }}%"></span>
+        </div>
+        <p class="progress-note">Free delivery threshold: ₹{{ free_shipping_threshold|floatformat:0|intcomma }}</p>
+      </div>
+      <dl class="summary-rows">
+        <div><dt>Subtotal ({{ cart_count }} item{{ cart_count|pluralize }})</dt><dd>₹{{ total|floatformat:0|intcomma }}</dd></div>
+        <div><dt>Delivery</dt><dd><span class="free-tag">FREE</span> <span class="mrp">₹79</span></dd></div>
+        <div class="summary-savings"><dt>You save vs. list price</dt><dd>− ₹{{ savings|floatformat:0|intcomma }}</dd></div>
+        <div class="summary-total"><dt>Total</dt><dd>₹{{ total|floatformat:0|intcomma }}</dd></div>
+      </dl>
+      <a class="btn btn-accent btn-large btn-block" href="{% url 'checkout' %}">Proceed to checkout</a>
+      <p class="summary-note">Demo store — checkout uses mock payment. No real money moves.</p>
+    </aside>
+  </div>
+  {% else %}
+  <div class="empty-state empty-state-large">
+    <img src="{% static 'img/products/generic.svg' %}" alt="" width="260" height="195">
+    <h2>Your cart is empty</h2>
+    <p>Browse the catalogue and add something you like — headphones, a Python book, maybe a new keyboard.</p>
+    <a class="btn btn-primary btn-large" href="{% url 'product_list' %}">Start shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
